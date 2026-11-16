@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sportfit-build 2026-11-03-1201 2b42e8e8 -->
+<!-- sportfit-build 2026-11-16-1253 bdf539a5 -->
 <html lang="it">
 <head>
 <meta charset="utf-8">
@@ -984,7 +984,7 @@ SF.lezioni = function(type){
   function cardHtml(c){
     const pill = {attiva:t('Attiva','Active','Aktivna'), sospesa:t('Sospesa','Suspended','Blokirana'), scaduta:t('Scaduta','Expired','Potekla'), nessuna:t('Non attiva','Not active','Ni aktivna'), abb:t('A ingressi','Pay per entry','Na obiske')}[c.stato];
     let big = '';
-    if (c.stato === 'sospesa') big = '<div class="big"><b>' + c.giorni + '</b><span><strong>' + t('giorni salvati','days saved','shranjenih dni') + '</strong>' + t('Riattiva in reception','Reactivate at reception','Aktiviraj na recepciji') + '</span></div>';
+    if (c.stato === 'sospesa') big = '<div class="big"><b>' + c.giorni + '</b><span><strong>' + t('giorni salvati','days saved','shranjenih dni') + '</strong>' + (c.dal ? t('Sospesa dal ','Suspended since ','Blokirana od ') + esc(c.dal) + '<br>' : '') + t('Riattiva in reception','Reactivate at reception','Aktiviraj na recepciji') + '</span></div>';
     else if (c.stato === 'attiva' && c.giorni !== null) big = '<div class="big' + (c.giorni <= 7 ? ' warn' : '') + '"><b>' + c.giorni + '</b><span><strong>' + (c.giorni === 1 ? t('giorno','day','dan') : t('giorni','days','dni')) + '</strong>' + t('scade il ','expires ','poteče ') + esc(c.scad) + '</span></div>';
     else if (c.scad) big = '<div class="tsub" style="border:0;padding:8px 0 4px"><span>' + t('Scaduta il','Expired on','Potekla') + '</span><em>' + esc(c.scad) + '</em></div>';
     let sub = '';
