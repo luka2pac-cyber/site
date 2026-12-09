@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sportfit-build 2026-12-09-1552 3a66957c -->
+<!-- sportfit-build 2026-12-09-1639 ed7e9e11 -->
 <html lang="it">
 <head>
 <meta charset="utf-8">
@@ -484,6 +484,18 @@
   .istr.one .istr-txt p{max-width:640px;margin-inline:auto}
   .sbt-cta{max-width:760px;margin-inline:auto;flex-direction:column;justify-content:center;text-align:center}
   .sbt-cta .acts{justify-content:center}
+  .pil-head{background:#000;border-bottom:3px solid var(--red);padding:12px 0 20px;text-align:center}
+  .pil-head .back{margin-bottom:8px;font-size:.82rem}
+  .pil-title{display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,2vw,14px)}
+  .pil-title h1{font-size:clamp(1.9rem,7vw,3rem);line-height:1;margin:0}
+  .pil-title img:first-child{height:clamp(36px,10vw,70px);width:auto}
+  .pil-title img:last-child{height:clamp(22px,6.4vw,44px);width:auto}
+  .pil-lead{color:#cfccc7;margin:10px auto 0;max-width:560px;font-size:.98rem}
+  .pil-chips{justify-content:center;margin-top:12px}
+  .pil-chips span{color:var(--ink)}
+  .pil-book{margin-top:14px}
+  section.pil-main{padding-top:28px}
+  .pil-sub{margin-top:0}
   .istr.one .istr-pics.multi{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:340px}
   .istr-pics.multi .istr-pic:first-child{grid-column:1/-1}
   .istr-pics.multi .istr-pic:first-child img{object-position:50% 30%}
@@ -524,28 +536,19 @@
 </header>
 
 <main>
-    <section class="page-head sbt-head" style="padding-block:36px 32px">
+    <section class="pil-head">
       <div class="wrap">
-        <a class="back" href="./#pilates" data-en="&larr; Back to home" data-sl="&larr; Nazaj na doma&#269;o stran">&larr; Torna alla home</a>
-        <span class="eyebrow" data-en="Group class" data-sl="Skupinska vadba">Corso di gruppo</span>
-        <h1>Pilates</h1>
-        <p class="intro" data-en="Move. Breathe. Find yourself again." data-sl="Premikaj se. Dihaj. Najdi sebe.">Muoviti. Respira. Ritrova te stessa.</p>
+        <a class="back" href="./#pilates" data-en="&larr; Home" data-sl="&larr; Domov">&larr; Home</a>
+        <div class="pil-title"><img src="pil-sil-l.png" alt="" width="360" height="232"><h1>Pilates</h1><img src="pil-sil-r.png" alt="" width="544" height="156"></div>
+        <p class="pil-lead" data-en="Strengthen your body, improve your posture and find balance and well-being." data-sl="Okrepi telo, izbolj&#353;aj dr&#382;o ter najdi ravnovesje in dobro po&#269;utje.">Rinforza il corpo, migliora la postura e ritrova equilibrio e benessere.</p>
+        <div class="notes pil-chips"><span class="pil-when"></span><span data-en="All levels" data-sl="Za vse nivoje">Tutti i livelli</span><span data-en="Min. 4 people" data-sl="Najmanj 4 osebe">Min. 4 persone</span></div>
+        <a class="btn btn-red btn-sm pil-book" href="https://sport-fit.org/pilates/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-cal"/></svg><span data-en="Book" data-sl="Rezerviraj">Prenota</span></a>
       </div>
     </section>
 
-    <section style="padding-top:44px">
+    <section class="pil-main">
       <div class="wrap">
-        <div class="sbt-col">
-            <p class="lead" data-en="Strengthen your body, improve your posture and find balance and well-being." data-sl="Okrepi telo, izbolj&#353;aj dr&#382;o ter najdi ravnovesje in dobro po&#269;utje.">Rinforza il corpo, migliora la postura e ritrova equilibrio e benessere.</p>
-        </div>
-        <div class="sbt-facts">
-          <h3 data-en="SCHEDULE" data-sl="URNIK">ORARI</h3>
-          <ul class="times" data-times="Pilates"></ul>
-          <div class="notes"><span data-en="All levels" data-sl="Za vse nivoje">Tutti i livelli</span><span data-en="Minimum 4 people" data-sl="Najmanj 4 osebe">Minimo 4 persone</span></div>
-          <div class="pil-btns"><a class="btn btn-red btn-sm" href="https://sport-fit.org/pilates/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-cal"/></svg><span data-en="Book" data-sl="Rezerviraj">Prenota</span></a></div>
-        </div>
-
-        <h2 class="title sec-sub" data-en="Your instructor" data-sl="Tvoja in&#353;truktorica">La tua istruttrice</h2>
+        <h2 class="title sec-sub pil-sub" data-en="Your instructor" data-sl="Tvoja in&#353;truktorica">La tua istruttrice</h2>
         <article class="istr one" id="nadia"><div class="istr-pics multi"><button type="button" class="istr-pic" data-gal="istr-nadia-1.jpg|istr-nadia-2.jpg|istr-nadia-3.jpg|istr-nadia-4.jpg|istr-nadia-5.jpg" data-gal-alt="Nadia" data-start="0" aria-label="Nadia, foto 1" data-en-aria="Nadia, photo 1" data-sl-aria="Nadia, fotografija 1"><img src="istr-nadia-1.jpg" alt="Nadia" loading="lazy" width="1500" height="2250"></button><button type="button" class="istr-pic" data-gal="istr-nadia-1.jpg|istr-nadia-2.jpg|istr-nadia-3.jpg|istr-nadia-4.jpg|istr-nadia-5.jpg" data-gal-alt="Nadia" data-start="1" aria-label="Nadia, foto 2" data-en-aria="Nadia, photo 2" data-sl-aria="Nadia, fotografija 2"><img src="istr-nadia-2.jpg" alt="Nadia" loading="lazy" width="1000" height="1500"></button><button type="button" class="istr-pic" data-gal="istr-nadia-1.jpg|istr-nadia-2.jpg|istr-nadia-3.jpg|istr-nadia-4.jpg|istr-nadia-5.jpg" data-gal-alt="Nadia" data-start="2" aria-label="Nadia, foto 3" data-en-aria="Nadia, photo 3" data-sl-aria="Nadia, fotografija 3"><img src="istr-nadia-3.jpg" alt="Nadia" loading="lazy" width="1500" height="2250"></button><button type="button" class="istr-pic" data-gal="istr-nadia-1.jpg|istr-nadia-2.jpg|istr-nadia-3.jpg|istr-nadia-4.jpg|istr-nadia-5.jpg" data-gal-alt="Nadia" data-start="3" aria-label="Nadia, foto 4" data-en-aria="Nadia, photo 4" data-sl-aria="Nadia, fotografija 4"><img src="istr-nadia-4.jpg" alt="Nadia" loading="lazy" width="1500" height="1000"></button><button type="button" class="istr-pic" data-gal="istr-nadia-1.jpg|istr-nadia-2.jpg|istr-nadia-3.jpg|istr-nadia-4.jpg|istr-nadia-5.jpg" data-gal-alt="Nadia" data-start="4" aria-label="Nadia, foto 5" data-en-aria="Nadia, photo 5" data-sl-aria="Nadia, fotografija 5"><img src="istr-nadia-5.jpg" alt="Nadia" loading="lazy" width="1500" height="2250"></button></div><div class="istr-txt"><h2>Nadia</h2><span class="istr-tag" data-en="Pilates Matwork &amp;middot; Props &amp;middot; Pilates Flow" data-sl="Pilates na blazini &amp;middot; s pripomo&#269;ki &amp;middot; Pilates Flow">Pilates Matwork &middot; Props &middot; Pilates Flow</span><p data-en="I have played sport since I was a little girl and have kept moving ever since, taking care of my body through disciplines such as karate and kickboxing. Later I fell in love with the weight room, yoga and pole dance." data-sl="Šport me spremlja že od otroštva in od takrat sem ves čas v gibanju ter skrbim za svoje telo z disciplinami, kot sta karate in kickboks. Kasneje sem vzljubila fitnes, jogo in pole dance.">Sin da piccola ho praticato sport e da quel momento sono rimasta sempre in movimento, prendendomi cura del mio corpo, attraverso discipline come il karate e kick boxing. Per poi appassionarmi alla sala pesi, allo yoga ed alla pole dance.</p><p data-en="In 2015 I started working in a gym while continuing to train in various fields, and in 2020 I became a Pilates matwork teacher, then went on to Props (Pilates with equipment)!" data-sl="Leta 2015 sem začela delati v fitnesu in se ob tem izobraževala na različnih področjih. Leta 2020 sem postala učiteljica pilatesa na blazini (matwork), nato pa sem nadaljevala še s pripomočki (Props)!">Nel 2015 ho iniziato a lavorare in palestra, continuando a formarmi in vari settori, così nel 2020 sono diventata insegnante di Pilates matwork per poi proseguire con i Props (gli attrezzi)!</p><p data-en="My classes are dynamic and built on the key principles of Joseph Pilates: one class a week uses bodyweight only, the other uses a piece of equipment that changes every week!" data-sl="Moje ure so dinamične in temeljijo na ključnih načelih Josepha Pilatesa: ena ura na teden je brez pripomočkov, druga pa s pripomočkom, ki je vsak teden drugačen!">Propongo lezioni dinamiche incentrate sui principi chiave di Joseph Pilates: una lezione a settimana è svolta a corpo libero, mentre l’altra con un attrezzo, che ogni settimana è diverso!</p><p data-en="I also created the Pilates Flow class, a gentler practice focused on breathing and stretching – the perfect mix of Pilates and yoga, ideal for anyone who wants to unplug, relax at the end of class with a meditation and wake up to the sound of the Tibetan singing bowl." data-sl="Ustvarila sem tudi uro Pilates Flow, nežnejšo vadbo, osredotočeno na dihanje in raztezanje – popolno mešanico pilatesa in joge, idealno za vse, ki se želijo odklopiti, se ob koncu ure sprostiti z meditacijo in prebuditi ob zvoku tibetanske posode.">Infine ho creato la lezione di Pilates Flow, una pratica più gentile incentrata sulla respirazione e sull’allungamento, il mix perfetto tra Pilates e yoga, perfetta per chi vuole staccare la spina e rilassarsi a fine lezione con una meditazione e risvegliarsi con i rintocchi della campana tibetana.</p><p data-en="I am also a Personal Trainer, a Natural Bodybuilding and Powerlifting coach, and a Posing Coach." data-sl="Sem tudi osebna trenerka, trenerka za natural bodybuilding in powerlifting ter trenerka poziranja (posing coach).">Inoltre, sono Personal Trainer, Preparatrice di Natural Bodybuilding e di Powerlifting e Posing Coach.</p></div></article>
 
         <div class="cta-band sbt-cta">
@@ -778,7 +781,7 @@ SF.lezioni = function(type){
   $$('[data-cfg="city"]').forEach(e => e.textContent = SF.citta);
   const y = $('#yearNow'); if (y) y.textContent = new Date().getFullYear();
   $$('.callLink').forEach(a => a.href = SF.tel(SF.telefono1));
-  $$('.times[data-times]').forEach(ul => { ul.innerHTML = SF.quando(ul.dataset.times).map(q => '<li><svg class="ic"><use href="#i-cal"/></svg>' + q + '</li>').join(''); });
+  $$('.pil-when').forEach(el => el.textContent = SF.quando('Pilates').join(' / '));
   $$('.mailLink').forEach(a => a.href = 'mailto:' + SF.email);
   $$('.prenotaPole').forEach(a => a.href = SF.prenotaPole);
 
