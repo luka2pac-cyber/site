@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sportfit-build 2026-11-21-1135 968aa710 -->
+<!-- sportfit-build 2026-12-09-1552 1dec0369 -->
 <html lang="it">
 <head>
 <meta charset="utf-8">
@@ -681,6 +681,7 @@
             <div class="notes"><span data-en="All levels" data-sl="Za vse nivoje">Tutti i livelli</span><span data-en="Minimum 4 people" data-sl="Najmanj 4 osebe">Minimo 4 persone</span><span data-who="Pilates"></span></div>
             <div class="act-btns">
               <a class="btn btn-red btn-sm" href="https://sport-fit.org/pilates/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-cal"/></svg><span data-en="Book" data-sl="Rezerviraj">Prenota</span></a>
+              <a class="btn btn-line btn-sm" href="pilates.html" data-en="More info" data-sl="Več info">Più info</a>
             </div>
           </div>
         </article>
@@ -901,7 +902,7 @@ SF.applyLang = function(){
     if (d.body.dataset[L+'Title']) d.title = d.body.dataset[L+'Title'];
     d.querySelectorAll('a[href]').forEach(a => {
       const h = a.getAttribute('href');
-      if (!/^(\.\/|pole-dance\.html|istruttrici\.html|sbt\.html)/.test(h)) return;
+      if (!/^(\.\/|pole-dance\.html|istruttrici\.html|sbt\.html|pilates\.html)/.test(h)) return;
       const k = h.indexOf('#'), path = k < 0 ? h : h.slice(0,k), hash = k < 0 ? '' : h.slice(k);
       a.setAttribute('href', path + (path.includes('?') ? '&' : '?') + 'lang=' + L + hash);
     });
