@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sportfit-build 2026-12-09-1753 eb5f876f -->
+<!-- sportfit-build 2026-12-15-1206 9173087c -->
 <html lang="it">
 <head>
 <meta charset="utf-8">
@@ -546,6 +546,21 @@
   .appl b{display:block;font-family:var(--display);font-weight:700;font-size:1.25rem;line-height:1.1;letter-spacing:.03em;text-transform:uppercase;margin-bottom:3px}
   .appl span{display:block;color:var(--muted);font-size:.92rem}
   .appl i{font-style:normal;font-family:var(--display);font-weight:700;color:var(--red);font-size:1.4rem;flex:none}
+  .appbox{background:var(--bg-2);border:1px solid var(--line);border-left:4px solid var(--red);padding:16px 18px 18px;margin-bottom:16px}
+  .appbox > b{display:block;font-family:var(--display);font-weight:700;font-size:1.25rem;line-height:1.1;letter-spacing:.03em;text-transform:uppercase;margin-bottom:3px}
+  .appbox > span{display:block;color:var(--muted);font-size:.92rem;margin-bottom:14px}
+  .dlb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .dlb.one{grid-template-columns:1fr}
+  .dla{color:var(--muted);font-size:.7rem;margin-top:8px;opacity:.7}
+  .dlb a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:104px;padding:12px 8px;background:#000;border:1px solid var(--line-2);border-radius:10px;color:var(--ink);text-decoration:none;text-align:center;transition:border-color .15s}
+  .dlb a:hover,.dlb a:focus-visible{border-color:var(--red)}
+  .dlb .dli{width:auto;display:flex;gap:8px;align-items:center;height:30px}
+  .dlb .dli svg{height:30px;width:26px;flex:none}
+  .dlb .dli.pair{display:flex;height:auto;gap:22px}
+  .dlb .dli.pair > span{display:flex;flex-direction:column;align-items:center;gap:5px}
+  .dlb small{display:block;color:var(--muted);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;line-height:1.1}
+  .dlb strong{display:block;font-family:var(--display);font-weight:700;font-size:1.1rem;letter-spacing:.03em;text-transform:uppercase;line-height:1.1}
+  @media (max-width:360px){.dlb small{font-size:.58rem;letter-spacing:0}.dlb strong{font-size:.98rem}.dlb .dli.pair{gap:6px}.dlb a{padding:12px 4px}}
   .who{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:.92rem;margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
   .who button{all:unset;cursor:pointer;color:var(--ink);font-family:var(--display);font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-bottom:2px solid var(--red)}
   .who button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
@@ -1003,10 +1018,14 @@ SF.lezioni = function(type){
   }
 
   const APP_LINK = 'https://luka2pac-cyber.github.io/sportfit-app/';
+  const APK_LINK = 'https://github.com/luka2pac-cyber/sportfit-app/releases/latest/download/SportFit-GYM.apk';
+  const ROBOT = '<svg viewBox="0 0 24 28" aria-hidden="true" fill="#3ddc84"><path d="M5 10.5a7 7 0 0 1 14 0z"/><path d="M7.2 4.6 5.8 2.3M16.8 4.6l1.4-2.3" stroke="#3ddc84" stroke-width="1.1" stroke-linecap="round"/><circle cx="9.2" cy="7.6" r=".9" fill="#000"/><circle cx="14.8" cy="7.6" r=".9" fill="#000"/><path d="M5 11.5h14v9.5a1.5 1.5 0 0 1-1.5 1.5H16v3.2a1.3 1.3 0 0 1-2.6 0V22.5h-2.8v3.2a1.3 1.3 0 0 1-2.6 0V22.5H6.5A1.5 1.5 0 0 1 5 21z"/><rect x="1.4" y="11.5" width="2.6" height="8" rx="1.3"/><rect x="20" y="11.5" width="2.6" height="8" rx="1.3"/></svg>', PHONE = '<svg viewBox="0 0 24 28" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9.5c-1.6-1.3-3.4-1.6-5-1.1C4.3 9.3 2.8 12 3.2 15.6c.5 4.6 3.4 9.4 6.4 9.4 1 0 1.6-.5 2.4-.5s1.4.5 2.4.5c3 0 5.9-4.8 6.4-9.4.4-3.6-1.1-6.3-3.8-7.2-1.6-.5-3.4-.2-5 1.1z"/><path d="M12 9.5V5.5"/><path d="M12.6 6.2c.4-2.3 2.2-3.7 4.6-3.6-.3 2.4-2.1 3.8-4.6 3.6z" fill="#fff"/></svg>';
   const appHtml = cards => cards.some(c => c.t === 'fitness' && (c.stato === 'attiva' || c.stato === 'sospesa')) ?
-    '<a class="appl" href="' + APP_LINK + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg><div><b>' +
-    t('App di allenamento','Training app','Trening aplikacija') + '</b><span>' +
-    t('Programmi, timer e calcolatori','Programs, timer and calculators','Programi, štoparica in kalkulatorji') + '</span></div><i aria-hidden="true">&rarr;</i></a>' : '';
+    '<div class="appbox"><b>' + t('App di allenamento','Training app','Trening aplikacija') + '</b><span>' +
+    t('Programmi, timer e calcolatori','Programs, timer and calculators','Programi, štoparica in kalkulatorji') + '</span><div class="dlb' + (isIOS ? ' one' : '') + '">' +
+    '<a href="' + APP_LINK + '" target="_blank" rel="noopener"><span class="dli pair"><span>' + PHONE + '<small>iPhone</small></span><span>' + ROBOT + '<small>Android</small></span></span><span><strong>Web app</strong></span></a>' +
+    (isIOS ? '' : '<a href="' + APK_LINK + '"><span class="dli">' + ROBOT + '</span><span><small>' + t('Scarica','Download','Prenesi') + '</small><strong>App Android</strong></span></a>') +
+    '</div><p class="dla">' + t('Il robot Android è di Google, licenza CC BY 3.0.','The Android robot is by Google, CC BY 3.0 licence.','Robot Android je delo Googla, licenca CC BY 3.0.') + '</p></div>' : '';
 
   function showCards(me, loading){
     const cards = me.cards || [];
