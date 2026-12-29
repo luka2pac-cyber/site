@@ -8,8 +8,7 @@
 <meta name="description" content="Area personale Sport&amp;Fit Gorizia: le tue tessere e la sospensione dell'abbonamento.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="logo-sportfit.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Ultra&family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="fonts.css" rel="stylesheet">
 <style>
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   :root{
@@ -403,7 +402,7 @@
   @media (prefers-reduced-motion:reduce){.partners-track{animation:none}}
   .legal{color:var(--muted);font-size:.85rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .legal a{text-decoration:none}
-  @media (max-width:560px){.legal{font-size:.78rem}.legal a{display:none}}
+  @media (max-width:560px){.legal{font-size:.78rem}.legal a[href="#top"]{display:none}.legal a[href="privacy.html"]{text-decoration:underline}}
 </style>
 <style>
   .menu a[aria-current="page"]{color:var(--red)}
@@ -640,7 +639,7 @@
 <footer>
   <div class="wrap">
     <div class="legal">
-      <span>&copy; <span id="yearNow"></span> ASD Sport &amp; Fit Gorizia &middot; <span data-en="affiliated with CSEN" data-sl="članica CSEN">affiliata CSEN</span></span>
+      <span>&copy; <span id="yearNow"></span> ASD Sport &amp; Fit Gorizia &middot; <span data-en="affiliated with CSEN" data-sl="članica CSEN">affiliata CSEN</span> &middot; C.F. 91032760315 &middot; <a href="privacy.html">Privacy &amp; cookie</a></span>
       <a href="#top" data-en="Back to top" data-sl="Na vrh">Torna su</a>
     </div>
   </div>
@@ -912,6 +911,7 @@ SF.lezioni = function(type){
       '<p class="busy-t busy-s" id="busyS" hidden>' + t('Ancora qualche secondo…','Just a few more seconds…','Še nekaj sekund …') + '</p>';
     setTimeout(() => { const el = document.getElementById('busyS'); if (el && n === busyN) el.hidden = false; }, 6000); };
   const firstWait = () => t('Al primo accesso cerchiamo anche la tua tessera: può richiedere qualche secondo.','On your first visit we also look up your membership: this can take a few seconds.','Ob prvi prijavi poiščemo tudi tvojo karto: to lahko traja nekaj sekund.');
+  const privacy = () => '<p class="note">' + t('Trattiamo i dati inseriti per gestire il tuo accesso e la tua tessera.','We process the data you enter to manage your access and membership.','Vnesene podatke obdelujemo za upravljanje dostopa in karte.') + ' <a href="privacy.html">' + t('Informativa privacy','Privacy notice','Obvestilo o zasebnosti') + '</a></p>';
   const footer = email => '<div class="who"><span>' + esc(email || '') + '</span><button type="button" id="apOut">' + t('Esci','Sign out','Odjava') + '</button></div>';
   const bindOut = () => { const b = document.getElementById('apOut'); if (b) b.onclick = async () => { const s = getS(); setS(''); try { await api({a:'out', s}); } catch(e) {} showLogin(); }; };
 
@@ -925,7 +925,7 @@ SF.lezioni = function(type){
       '<div class="two"><div><label for="apNome">' + t('Nome','First name','Ime') + '</label><input id="apNome" autocomplete="given-name" maxlength="40" value="' + esc(keep.nome || '') + '"></div>' +
       '<div><label for="apCognome">' + t('Cognome','Last name','Priimek') + '</label><input id="apCognome" autocomplete="family-name" maxlength="40" value="' + esc(keep.cognome || '') + '"></div></div></div>' +
       '<button class="btn btn-red" type="submit">' + t('Inviami il link','Send me the link','Pošlji povezavo') + '</button></form>' +
-      '<p class="note">' + t('Hai già un account? Basta l\'e-mail.','Already have an account? Just your e-mail.','Že imaš profil? Dovolj je e-pošta.') + '</p>';
+      '<p class="note">' + t('Hai già un account? Basta l\'e-mail.','Already have an account? Just your e-mail.','Že imaš profil? Dovolj je e-pošta.') + '</p>' + privacy();
     document.getElementById('fLink').onsubmit = async e => {
       e.preventDefault();
       const email = document.getElementById('apEmail').value.trim();
@@ -991,7 +991,7 @@ SF.lezioni = function(type){
       (error ? msg('err', '', error) : '') +
       '<form id="fReg" novalidate><label for="apNome">' + t('Nome','First name','Ime') + '</label><input id="apNome" autocomplete="given-name" required maxlength="40">' +
       '<label for="apCognome">' + t('Cognome','Last name','Priimek') + '</label><input id="apCognome" autocomplete="family-name" required maxlength="40">' +
-      '<button class="btn btn-red" type="submit">' + t('Invia','Send','Pošlji') + '</button></form>' + footer(me.email);
+      '<button class="btn btn-red" type="submit">' + t('Invia','Send','Pošlji') + '</button></form>' + privacy() + footer(me.email);
     bindOut();
     document.getElementById('fReg').onsubmit = async e => {
       e.preventDefault();
