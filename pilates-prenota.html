@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Prenota Pilates · Sport&amp;Fit Gorizia</title>
+<link rel="icon" href="logo-sportfit.png"><link href="fonts.css" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0b;--c:#161616;--ink:#f2f1ee;--mu:#a9a6a1;--red:#EE1C25;--line:rgba(242,241,238,.2)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:18px 16px 50px}
+h1{font:400 1.9rem/1.1 Ultra,Georgia,serif;text-transform:uppercase;margin:14px 0 4px}
+h2{font:700 1.35rem/1.2 'Saira Condensed',sans-serif;text-transform:uppercase;margin:26px 0 10px}
+a{color:#ff6a70}p{margin:8px 0}.mu{color:var(--mu);font-size:.95rem}
+.top{display:flex;justify-content:space-between;align-items:center}.top img{height:44px;display:block}
+.card{background:var(--c);border:1px solid var(--line);border-left:4px solid var(--red);padding:14px;margin:10px 0}
+.card.off{border-left-color:#666;color:var(--mu)}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.day{font:700 1.25rem/1.2 'Saira Condensed',sans-serif}
+.pill{display:inline-block;border:1px solid var(--line);padding:2px 9px;font-size:.88rem;margin:6px 6px 0 0}
+.pill.ok{border-color:#3ba55d;color:#7fdc9a}.pill.wait{border-color:#f7c600;color:#f7c600}
+button{font:700 1.05rem 'Saira Condensed',sans-serif;text-transform:uppercase;letter-spacing:.04em;background:var(--red);color:#fff;border:0;padding:11px 18px;min-height:44px;cursor:pointer}
+button.g{background:none;border:1px solid var(--line)}button.s{font-size:.95rem;padding:8px 12px}button:disabled{opacity:.5}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+label{display:block;margin:12px 0 4px;font-size:.95rem}
+input{width:100%;font:inherit;font-size:17px;padding:11px;background:#1c1c1c;color:#fff;border:1px solid var(--line)}
+.msg{padding:12px 14px;margin:12px 0;border-left:4px solid #3ba55d;background:#13251a}.msg.err{border-color:var(--red);background:#2a1214}.msg.warn{border-color:#f7c600;background:#262110}
+.ppl{list-style:none;padding:0;margin:10px 0}.ppl li{border-top:1px solid var(--line);padding:8px 0;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);margin-top:34px;padding-top:14px;font-size:.88rem;color:var(--mu)}
+</style></head><body><main>
+<div class="top"><a href="./"><img src="logo-base-header.png" alt="Sport&amp;Fit, home"></a><button class="g s" id="adm" type="button">Admin</button></div>
+<div id="app"><p class="mu">Caricamento…</p></div>
+<footer>© 2026 ASD Sport&amp;Fit Gorizia · C.F. 91032760315 · Corso Italia 187, Gorizia<br><a href="privacy.html">Privacy &amp; cookie</a></footer>
+</main><script>
+(function(){
+const API_URL = '';
+const app=document.getElementById('app'),G=['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'],M=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const day=ds=>{const d=new Date(ds+'T00:00:00Z');return G[d.getUTCDay()]+' '+d.getUTCDate()+' '+M[d.getUTCMonth()]};
+const ERR={name:'Scrivi nome e cognome.',email:'Controlla l’indirizzo e-mail.',closed:'Le iscrizioni per questa lezione sono chiuse.',dup:'Sei già iscritta a questa lezione.',limit:'Troppe prenotazioni. Riprova più tardi o contattaci.',notfound:'Prenotazione non trovata: forse è già stata annullata.',late:'Non è più possibile annullare online: mancano meno di 2 ore. Chiamaci: +39 333 835 7446.',password:'Password non corretta.',wait:'Troppi tentativi. Riprova tra 10 minuti.',dati:'Controlla i dati inseriti.'};
+const err=e=>ERR[e]||'Qualcosa non ha funzionato. Riprova o chiama il +39 333 835 7446.';
+const box=(t,k)=>'<div class="msg '+(k||'')+'" role="status">'+t+'</div>';
+let pwd='',info=null;
+async function api(b){if(!API_URL)throw 0;const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b)});if(!r.ok)throw 0;return r.json()}
+async function call(b,btn){if(btn)btn.disabled=true;try{return await api(b)}catch(e){return{ok:false,error:'net'}}finally{if(btn)btn.disabled=false}}
+const pill=l=>l.state==='confirmed'?'<span class="pill ok">Confermata</span>':l.state==='open'?'<span class="pill wait">In attesa di conferma</span>':'<span class="pill">'+(l.state==='cancelled'?'Lezione annullata':'Lezione sospesa')+'</span>';
+const top=(id)=>{const e=document.getElementById(id);if(e)e.scrollIntoView({block:'center'})};
+
+async function home(m){
+  app.innerHTML='<h1>Pilates</h1><p class="mu">Caricamento…</p>';
+  info=await call({action:'info'});
+  if(!info.ok){app.innerHTML='<h1>Pilates</h1>'+box('Prenotazioni momentaneamente non disponibili. Chiamaci o scrivici su <a href="https://wa.me/393338357446">WhatsApp</a>: +39 333 835 7446.','warn');return}
+  app.innerHTML='<h1>Pilates</h1><p>Rinforza il corpo, migliora la postura e ritrova equilibrio e benessere.</p><p class="mu">Martedì e giovedì · 09:00 · con Nadia. Minimo '+info.min+' persone. Iscrizioni fino a '+info.close+' ore prima. La prima lezione di prova è gratuita.</p>'+(m||'')+
+  (info.suspensions.length?box('<b>Avvisi</b><br>'+info.suspensions.map(s=>(s.from===s.to?day(s.from):'Da '+day(s.from)+' a '+day(s.to))+(s.reason?' · '+esc(s.reason):' · lezione sospesa')).join('<br>'),'warn'):'')+
+  '<h2>Orario</h2>'+(info.lessons.map(l=>'<div class="card'+(l.bookable?'':' off')+'"><div class="row"><div><div class="day">'+day(l.ds)+' · '+esc(l.time)+'</div>'+pill(l)+(l.state==='open'||l.state==='confirmed'?'<span class="pill">'+l.count+' / '+info.min+' iscritti</span>':'')+(l.reason?'<div class="mu">'+esc(l.reason)+'</div>':'')+'</div>'+(l.bookable?'<button type="button" data-b="'+l.ds+'">Prenota</button>':'')+'</div></div>').join('')||'<p>Nessuna lezione in programma.</p>');
+  app.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>form(info.lessons.find(l=>l.ds===b.dataset.b)));
+}
+function form(l){
+  app.innerHTML='<h1>Prenota</h1><p><b>Pilates · '+day(l.ds)+', ore '+esc(l.time)+'</b></p><div id="m"></div><form id="f" novalidate><label for="n">Nome</label><input id="n" autocomplete="given-name" maxlength="40"><label for="c">Cognome</label><input id="c" autocomplete="family-name" maxlength="40"><label for="e">E-mail (per conferma e annullamento)</label><input id="e" type="email" autocomplete="email" maxlength="120"><p class="mu">Usiamo questi dati solo per gestire la prenotazione. <a href="privacy.html" target="_blank" rel="noopener">Informativa privacy</a></p><p class="row" style="justify-content:flex-start"><button>Conferma iscrizione</button><button type="button" class="g" id="x">Annulla</button></p></form>';
+  scrollTo(0,0);const $=i=>document.getElementById(i);$('x').onclick=()=>home();
+  $('f').onsubmit=async ev=>{ev.preventDefault();const r=await call({action:'book',ds:l.ds,nome:$('n').value,cognome:$('c').value,email:$('e').value},ev.target.querySelector('button'));
+    if(!r.ok){$('m').innerHTML=box(err(r.error),'err');top('m');return}
+    home(box('<b>Iscrizione registrata</b> per '+day(l.ds)+', ore '+esc(l.time)+'.<br>'+(r.mail?'Ti abbiamo inviato un’e-mail con il link per annullare.':'Non siamo riusciti a inviare l’e-mail: per annullare contattaci in palestra.'),r.mail?'':'warn'))};
+}
+function cancelView(q){
+  const l=q.get('l')||'',ok=/^\d{4}-\d{2}-\d{2}__/.test(l);
+  app.innerHTML='<h1>Annulla prenotazione</h1>'+(ok?'<p>Vuoi annullare la tua prenotazione di <b>'+day(l.slice(0,10))+'</b>?</p><p class="row" style="justify-content:flex-start"><button id="y" type="button">Sì, annulla</button><button id="z" type="button" class="g">No, torna alle lezioni</button></p>':box(err('notfound'),'err'));
+  const clear=()=>history.replaceState(null,'',location.pathname);
+  if(!ok){clear();return}
+  document.getElementById('z').onclick=()=>{clear();home()};
+  document.getElementById('y').onclick=async e=>{const r=await call({action:'cancel',id:q.get('annulla'),t:q.get('t'),l},e.target);if(r.error!=='net')clear();home(r.ok?box('La tua prenotazione è stata annullata.'):box(err(r.error),'err'))};
+}
+function login(m){
+  app.innerHTML='<h1>Admin</h1>'+(m||'')+'<form id="f"><label for="p">Password</label><input id="p" type="password" autocomplete="current-password"><p class="row" style="justify-content:flex-start"><button>Entra</button><button type="button" class="g" id="x">Indietro</button></p></form>';
+  document.getElementById('x').onclick=()=>home();
+  document.getElementById('f').onsubmit=e=>{e.preventDefault();pwd=document.getElementById('p').value;admin()};
+}
+async function admin(m){
+  const r=await call({action:'admin',pwd});
+  if(!r.ok){if(r.error==='password')pwd='';login(box(err(r.error),'err'));return}
+  app.innerHTML='<h1>Admin</h1>'+(m||'')+'<p><button class="g s" id="out" type="button">Esci</button></p><h2>Lezioni</h2>'+r.lessons.map(l=>'<div class="card"><div class="day">'+day(l.ds)+' · '+esc(l.time)+'</div>'+pill(l)+'<span class="pill">'+l.count+' iscritti</span>'+(l.reason?'<div class="mu">'+esc(l.reason)+'</div>':'')+'<ul class="ppl">'+l.list.map(b=>'<li class="row"><span><b>'+esc(b.nome+' '+b.cognome)+'</b><br><span class="mu">'+esc(b.email)+'<br>Tessera: '+esc(b.card)+'</span></span><button class="g s" type="button" data-rm="'+esc(b.id)+'" data-ds="'+l.ds+'">Rimuovi</button></li>').join('')+'</ul><div class="row" style="justify-content:flex-start">'+
+    (l.state==='suspended'?(l.holiday?'<button class="s" type="button" data-h="1" data-ds="'+l.ds+'">Lezione anche se festivo</button>':''):(l.state!=='confirmed'?'<button class="s" type="button" data-st="confirmed" data-ds="'+l.ds+'">Conferma</button>':'')+(l.state!=='cancelled'?'<button class="g s" type="button" data-st="cancelled" data-ds="'+l.ds+'">Annulla lezione</button>':'')+(l.state!=='open'?'<button class="g s" type="button" data-st="open" data-ds="'+l.ds+'">Da decidere</button>':'')+(l.holiday?'<button class="g s" type="button" data-h="" data-ds="'+l.ds+'">Sospendi (festivo)</button>':''))+'</div></div>').join('')+
+    '<h2>Sospensioni</h2><ul class="ppl">'+r.suspensions.map((s,i)=>'<li class="row"><span>'+day(s.from)+(s.to!==s.from?' – '+day(s.to):'')+(s.reason?' · '+esc(s.reason):'')+'</span><button class="g s" type="button" data-us="'+i+'">Elimina</button></li>').join('')+'</ul><form id="sf"><label for="a">Dal</label><input id="a" type="date" required><label for="b">Al</label><input id="b" type="date" required><label for="r">Motivo (visibile a tutti)</label><input id="r" maxlength="120"><p><button>Sospendi</button></p></form>';
+  const done=x=>{if(x.ok)admin(box('Fatto.'+(x.total?' E-mail inviate: '+x.sent+' su '+x.total+'.':'')+(x.failed&&x.failed.length?'<br>Non inviate: '+esc(x.failed.join(', ')):''),x.failed&&x.failed.length?'warn':''));else if(x.error==='password')login(box(err('password'),'err'));else admin(box(err(x.error),'err'));scrollTo(0,0)};
+  const on=(s,f)=>app.querySelectorAll(s).forEach(b=>b.onclick=()=>f(b));
+  document.getElementById('out').onclick=()=>{pwd='';home()};
+  on('[data-rm]',async b=>{if(confirm('Rimuovere questa persona? Non riceverà e-mail.'))done(await call({action:'remove',pwd,ds:b.dataset.ds,id:b.dataset.rm},b))});
+  on('[data-st]',async b=>{const st=b.dataset.st;let reason='';if(st==='cancelled'){reason=prompt('Motivo (facoltativo, sarà inviato agli iscritti e visibile sul sito):','');if(reason===null)return}else if(st==='confirmed'&&!confirm('Confermare la lezione e avvisare gli iscritti via e-mail?'))return;done(await call({action:'status',pwd,ds:b.dataset.ds,status:st,reason},b))});
+  on('[data-h]',async b=>done(await call({action:'holiday',pwd,ds:b.dataset.ds,on:!!b.dataset.h},b)));
+  on('[data-us]',async b=>{const s=r.suspensions[+b.dataset.us];if(confirm('Eliminare la sospensione?'))done(await call({action:'unsuspend',pwd,from:s.from,to:s.to},b))});
+  document.getElementById('sf').onsubmit=async e=>{e.preventDefault();const v=i=>document.getElementById(i).value;if(confirm('Sospendere le lezioni e avvisare gli iscritti via e-mail?'))done(await call({action:'suspend',pwd,from:v('a'),to:v('b'),reason:v('r')},e.target.querySelector('button')))};
+}
+document.getElementById('adm').onclick=()=>pwd?admin():login();
+const q=new URLSearchParams(location.search);
+if(q.get('annulla'))cancelView(q);else home();
+})();
+</script></body></html>
